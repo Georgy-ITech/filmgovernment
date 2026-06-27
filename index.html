@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="FilmGovernment — поиск фильмов, рейтинги и избранное. Данные TMDB." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FilmGovernment — твой гид по кино" />
+  <meta property="og:description" content="Ищи фильмы, смотри рейтинги и сохраняй избранное." />
+  <meta property="og:image" content="./assets/og/og-image.svg" />
+  <meta property="og:locale" content="ru_RU" />
+  <title>FilmGovernment — твой гид по кино</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/css/styles.css" />
+</head>
+
+<body>
+
+  <!-- ======================== HEADER ======================== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+
+      <a href="./index.html" class="logo" aria-label="FilmGovernment — на главную">
+        <span class="logo__mark" aria-hidden="true">FG</span>
+        <span class="logo__text">Film<strong>Gov</strong></span>
+      </a>
+
+      <div class="header__search">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </span>
+        <input
+          class="search-input"
+          id="searchInput"
+          type="search"
+          placeholder="Поиск фильма..."
+          aria-label="Поиск фильма"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="header__actions">
+        <div class="lang-toggle" role="group" aria-label="Язык интерфейса">
+          <button class="lang-btn is-active" id="langRu" aria-pressed="true">RU</button>
+          <button class="lang-btn" id="langEn" aria-pressed="false">EN</button>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">
+          <span class="theme-toggle__sun" aria-hidden="true">☀</span>
+          <span class="theme-toggle__moon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ======================== MAIN ======================== -->
+  <main class="main">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container hero__inner">
+        <div class="hero__eyebrow">
+          <span class="hero__dot" aria-hidden="true"></span>
+          <span class="eyebrow">FilmGovernment · Данные TMDB</span>
+        </div>
+        <h1 class="hero__title" id="heroTitle">
+          Найди кино,<br />
+          которое <span class="accent">зацепит.</span>
+        </h1>
+        <p class="hero__sub">Тренды, поиск по названию, трейлеры и избранное — всё в одном месте.</p>
+      </div>
+    </section>
+
+    <div class="container">
+
+      <!-- Tabs -->
+      <div class="tabs-wrap">
+      <div class="tabs" role="tablist" aria-label="Разделы">
+        <button class="tab-btn is-active" id="tabTrending" role="tab" aria-selected="true" aria-controls="panelTrending">В тренде</button>
+        <button class="tab-btn" id="tabFavorites" role="tab" aria-selected="false" aria-controls="panelFavorites">Избранное</button>
+      </div>
+      </div>
+
+      <!-- Trending panel -->
+      <div id="panelTrending" role="tabpanel" aria-labelledby="tabTrending">
+        <div class="section-head">
+          <h2 id="trendingTitle">В тренде на этой неделе</h2>
+          <span class="count" id="trendingCount"></span>
+        </div>
+        <div class="movies-grid" id="trendingGrid" aria-live="polite" aria-label="Список фильмов в тренде"></div>
+      </div>
+
+      <!-- Favorites panel -->
+      <div id="panelFavorites" role="tabpanel" aria-labelledby="tabFavorites" hidden>
+        <div class="section-head">
+          <h2 id="favoritesTitle">Избранное</h2>
+          <span class="count" id="favoritesCount"></span>
+        </div>
+        <div class="movies-grid" id="favoritesGrid" aria-live="polite" aria-label="Список избранных фильмов"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="./index.html" class="logo" aria-label="FilmGovernment — на главную">
+        <span class="logo__mark" aria-hidden="true">FG</span>
+        <span class="logo__text">Film<strong>Gov</strong></span>
+      </a>
+      <p class="footer__copy" id="footerCopy">Данные предоставлены TMDB · Портфолио-проект</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/js/app.js"></script>
+</body>
+</html>
