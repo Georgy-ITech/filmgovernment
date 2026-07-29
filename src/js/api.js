@@ -1,9 +1,16 @@
 // ==========================================================================
 // FilmGovernment — api.js
-// Replace TMDB_TOKEN with your API Read Access Token from themoviedb.org
+//
+// TMDB_TOKEN намеренно пустой: ключ нельзя коммитить в публичный репозиторий,
+// в клиентской сборке он всё равно виден любому. Чтобы запустить проект,
+// подставьте свой API Read Access Token из themoviedb.org → Settings → API.
+//
+// Учтите: api.themoviedb.org недоступен из России — DNS отдаёт 127.0.0.1
+// независимо от выбранного резолвера. Без прокси или VPN приложение
+// покажет штатное сообщение об ошибке загрузки.
 // ==========================================================================
 
-const TMDB_TOKEN = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIzNTM1MDcxYjJkZDE2NzYxMmM1ODNhZTNlZTMzM2Y5OSIsIm5iZiI6MTc4MjU1OTcyMC40OTMsInN1YiI6IjZhM2ZiM2U4MTA2NzQyYjQxYzM3ZjJmMSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.1gf3AkLYjezUzvU2flAcd8PX7KpbK5m3298EM-Q2Two";
+const TMDB_TOKEN = "";
 const BASE_URL   = "https://api.themoviedb.org/3";
 export const IMG_BASE = "https://image.tmdb.org/t/p/w500";
 export const IMG_ORIG = "https://image.tmdb.org/t/p/original";
