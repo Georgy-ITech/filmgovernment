@@ -37,7 +37,7 @@ function applyLang(lang) {
   langEnBtn.classList.toggle("is-active", lang === "en");
   langRuBtn.setAttribute("aria-pressed", lang === "ru");
   langEnBtn.setAttribute("aria-pressed", lang === "en");
-  document.getElementById("footerCopy").textContent = translate("tmdb_notice") + " · Портфолио-проект";
+  document.getElementById("footerCopy").textContent = translate("tmdb_notice");
   loadMovie();
 }
 

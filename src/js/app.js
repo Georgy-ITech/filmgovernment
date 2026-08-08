@@ -51,7 +51,7 @@ function applyLang(lang) {
   searchInput.placeholder = translate("search_placeholder");
   trendingTitle.textContent = translate("trending");
   favoritesTitle.textContent = translate("favorites");
-  document.getElementById("footerCopy").textContent = translate("tmdb_notice") + " · Портфолио-проект";
+  document.getElementById("footerCopy").textContent = translate("tmdb_notice");
   // reload content in current language
   if (currentQuery) {
     doSearch(currentQuery);
